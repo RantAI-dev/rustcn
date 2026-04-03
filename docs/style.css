@@ -440,7 +440,7 @@
 /* Checkbox */
 .cn-checkbox { @apply border-input flex size-4 items-center justify-center rounded-[4px] border transition-colors focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-3; }
 .cn-checkbox[data-state="checked"] { @apply bg-primary text-primary-foreground border-primary; }
-.cn-checkbox-indicator { }
+.cn-checkbox-indicator { @apply [&>svg]:size-3.5; }
 
 /* Switch */
 .cn-switch { @apply border-input h-5 w-9 rounded-full border-2 transition-colors focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50; }
@@ -481,7 +481,7 @@
 /* Table */
 .cn-table-container { @apply relative w-full overflow-x-auto; }
 .cn-table { @apply w-full caption-bottom text-sm; }
-.cn-table-header { }
+.cn-table-header { @apply [&_tr]:border-b; }
 .cn-table-row { @apply border-b transition-colors hover:bg-muted/50; }
 .cn-table-head { @apply text-muted-foreground h-10 px-2 text-left align-middle font-medium; }
 .cn-table-cell { @apply p-2 align-middle; }
@@ -515,12 +515,12 @@
 .cn-alert-dialog-footer { @apply flex flex-col-reverse gap-2 sm:flex-row sm:justify-end; }
 .cn-alert-dialog-title { @apply text-base leading-none font-medium; }
 .cn-alert-dialog-description { @apply text-muted-foreground text-sm; }
-.cn-alert-dialog-action { }
-.cn-alert-dialog-cancel { }
-.cn-alert-dialog-media { }
+.cn-alert-dialog-action { @apply inline-flex; }
+.cn-alert-dialog-cancel { @apply inline-flex; }
+.cn-alert-dialog-media { @apply -mx-4 -mt-4 overflow-hidden rounded-t-xl; }
 
 /* Breadcrumb */
-.cn-breadcrumb { }
+.cn-breadcrumb { @apply text-sm; }
 .cn-breadcrumb-list { @apply text-muted-foreground text-sm gap-1.5; }
 .cn-breadcrumb-item { @apply gap-1.5; }
 .cn-breadcrumb-link { @apply text-muted-foreground hover:text-foreground transition-colors; }
@@ -533,7 +533,7 @@
 
 /* Context Menu (shared menu styles) */
 .cn-menu-target { @apply bg-popover text-popover-foreground ring-foreground/10 rounded-lg p-1 text-sm shadow-md ring-1; }
-.cn-context-menu-content { }
+.cn-context-menu-content { @apply bg-popover text-popover-foreground ring-foreground/10 z-50 min-w-36 overflow-hidden rounded-lg p-1 text-sm shadow-md ring-1; }
 .cn-context-menu-item { @apply rounded-md px-2 py-1.5 text-sm outline-hidden transition-colors focus:bg-accent focus:text-accent-foreground data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-destructive data-[inset]:pl-8 [&_svg:not([class*='size-'])]:size-4 [&_svg]:text-muted-foreground; }
 .cn-context-menu-checkbox-item { @apply rounded-md py-1.5 pr-2 pl-8 text-sm outline-hidden transition-colors focus:bg-accent focus:text-accent-foreground; }
 .cn-context-menu-radio-item { @apply rounded-md py-1.5 pr-2 pl-8 text-sm outline-hidden transition-colors focus:bg-accent focus:text-accent-foreground; }
@@ -553,7 +553,7 @@
 .cn-drawer-description { @apply text-muted-foreground text-sm; }
 
 /* Dropdown Menu */
-.cn-dropdown-menu-content { }
+.cn-dropdown-menu-content { @apply bg-popover text-popover-foreground ring-foreground/10 z-50 min-w-32 overflow-hidden rounded-lg p-1 text-sm shadow-md ring-1; }
 .cn-dropdown-menu-item { @apply rounded-md px-2 py-1.5 text-sm outline-hidden transition-colors focus:bg-accent focus:text-accent-foreground data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-destructive data-[inset]:pl-8 [&_svg:not([class*='size-'])]:size-4 [&_svg]:text-muted-foreground; }
 .cn-dropdown-menu-checkbox-item { @apply rounded-md py-1.5 pr-2 pl-8 text-sm outline-hidden transition-colors focus:bg-accent focus:text-accent-foreground; }
 .cn-dropdown-menu-radio-item { @apply rounded-md py-1.5 pr-2 pl-8 text-sm outline-hidden transition-colors focus:bg-accent focus:text-accent-foreground; }
@@ -589,7 +589,7 @@
 /* Menubar */
 .cn-menubar { @apply bg-background rounded-lg border px-1 py-0.5 shadow-xs; }
 .cn-menubar-trigger { @apply rounded-md px-2 py-1 text-sm font-medium outline-hidden transition-colors focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground; }
-.cn-menubar-content { }
+.cn-menubar-content { @apply bg-popover text-popover-foreground ring-foreground/10 z-50 min-w-48 overflow-hidden rounded-lg p-1 text-sm shadow-md ring-1; }
 .cn-menubar-item { @apply rounded-md px-2 py-1.5 text-sm outline-hidden transition-colors focus:bg-accent focus:text-accent-foreground data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-destructive data-[inset]:pl-8 [&_svg:not([class*='size-'])]:size-4 [&_svg]:text-muted-foreground; }
 .cn-menubar-checkbox-item { @apply rounded-md py-1.5 pr-2 pl-8 text-sm outline-hidden transition-colors focus:bg-accent focus:text-accent-foreground; }
 .cn-menubar-radio-item { @apply rounded-md py-1.5 pr-2 pl-8 text-sm outline-hidden transition-colors focus:bg-accent focus:text-accent-foreground; }
@@ -600,20 +600,20 @@
 .cn-menubar-sub-content { @apply bg-popover text-popover-foreground ring-foreground/10 rounded-lg p-1 text-sm shadow-lg ring-1; }
 
 /* Navigation Menu */
-.cn-navigation-menu { }
-.cn-navigation-menu-list { }
-.cn-navigation-menu-item { }
+.cn-navigation-menu { @apply relative flex max-w-max flex-1 items-center justify-center; }
+.cn-navigation-menu-list { @apply flex flex-1 list-none items-center justify-center gap-1; }
+.cn-navigation-menu-item { @apply relative; }
 .cn-navigation-menu-trigger { @apply bg-background hover:bg-accent hover:text-accent-foreground inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium outline-hidden transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 data-[state=open]:bg-accent/50 [&_svg:not([class*='size-'])]:size-4 [&_svg]:text-muted-foreground; }
 .cn-navigation-menu-content { @apply absolute top-0 left-0 w-full p-2; }
 .cn-navigation-menu-link { @apply block rounded-md p-3 text-sm leading-none no-underline outline-hidden transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground; }
-.cn-navigation-menu-viewport-wrapper { }
+.cn-navigation-menu-viewport-wrapper { @apply absolute top-full left-0 flex justify-center; }
 .cn-navigation-menu-viewport { @apply bg-popover text-popover-foreground ring-foreground/10 relative mt-1.5 h-(--leptix-navigation-menu-viewport-height) w-full overflow-hidden rounded-lg ring-1 shadow-md md:w-[var(--leptix-navigation-menu-viewport-width)]; }
 .cn-navigation-menu-indicator { @apply top-full z-10 flex h-1.5 items-end justify-center overflow-hidden; }
 
 /* Pagination */
-.cn-pagination { }
-.cn-pagination-content { }
-.cn-pagination-item { }
+.cn-pagination { @apply mx-auto flex w-full justify-center; }
+.cn-pagination-content { @apply flex items-center gap-1; }
+.cn-pagination-item { @apply inline-flex; }
 .cn-pagination-link { @apply inline-flex items-center justify-center rounded-lg border border-transparent px-3 py-1.5 text-sm font-medium transition-colors hover:bg-muted hover:text-foreground data-[active]:border-border data-[active]:bg-background; }
 .cn-pagination-previous { @apply inline-flex items-center justify-center rounded-lg border border-transparent px-3 py-1.5 text-sm font-medium transition-colors hover:bg-muted hover:text-foreground; }
 .cn-pagination-next { @apply inline-flex items-center justify-center rounded-lg border border-transparent px-3 py-1.5 text-sm font-medium transition-colors hover:bg-muted hover:text-foreground; }
@@ -634,7 +634,7 @@
 .cn-toast-description { @apply text-sm opacity-90; }
 .cn-toast-action { @apply inline-flex items-center justify-center rounded-md border bg-transparent px-3 py-1 text-sm font-medium transition-colors hover:bg-secondary focus:ring-1 focus:ring-ring; }
 .cn-toast-close { @apply absolute top-1 right-1 rounded-md p-1 text-foreground/50 opacity-0 transition-opacity hover:text-foreground group-hover:opacity-100; }
-.cn-toast-viewport { }
+.cn-toast-viewport { @apply fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse p-4 sm:bottom-0 sm:right-0 sm:top-auto sm:flex-col md:max-w-[420px]; }
 
 /* Toggle Group */
 .cn-toggle-group { @apply flex items-center gap-1; }
