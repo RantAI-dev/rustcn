@@ -11,7 +11,7 @@ pub fn DocsSidebar() -> impl IntoView {
 
     view! {
         <nav class="docs-sidebar" class:open=move || mobile_open.get()>
-            <div class="docs-sidebar-inner">
+            <div class="overflow-y-auto overflow-x-hidden px-4 pt-6 no-scrollbar">
                 <div class="sidebar-search">
                     <input
                         type="text"
@@ -25,22 +25,26 @@ pub fn DocsSidebar() -> impl IntoView {
 
                 {SIDEBAR_SECTIONS.iter().map(|section| {
                     view! {
-                        <div class="sidebar-section-title">{section.title}</div>
-                        {section.items.iter().map(|(title, href)| {
-                            let href_owned = href.to_string();
-                            let title_lower = title.to_lowercase();
-                            view! {
-                                <a href=*href class="sidebar-link"
-                                    class:active=move || location.pathname.get() == href_owned
-                                    style:display=move || {
-                                        let q = search.get();
-                                        if q.is_empty() || title_lower.contains(&q) { "flex" } else { "none" }
+                        <div class="sidebar-group">
+                            <div class="sidebar-group-label">{section.title}</div>
+                            <div class="sidebar-menu">
+                                {section.items.iter().map(|(title, href)| {
+                                    let href_owned = href.to_string();
+                                    let title_lower = title.to_lowercase();
+                                    view! {
+                                        <a href=*href class="sidebar-menu-button"
+                                            class:active=move || location.pathname.get() == href_owned
+                                            style:display=move || {
+                                                let q = search.get();
+                                                if q.is_empty() || title_lower.contains(&q) { "flex" } else { "none" }
+                                            }
+                                        >
+                                            {*title}
+                                        </a>
                                     }
-                                >
-                                    {*title}
-                                </a>
-                            }
-                        }).collect_view()}
+                                }).collect_view()}
+                            </div>
+                        </div>
                     }
                 }).collect_view()}
             </div>

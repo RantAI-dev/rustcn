@@ -49,13 +49,13 @@ fn AppInner() -> impl IntoView {
 
     view! {
         <SiteHeader />
-        <div class="docs-layout">
+        <div class="docs-grid">
             <div class="sidebar-overlay"
                 class:open=move || mobile_open.get()
                 on:click=move |_| mobile_open.set(false)
             />
             <DocsSidebar />
-            <div class="docs-main">
+            <div class="docs-page-layout">
                 <div class="docs-content component-page">
                     <Routes fallback=|| view! { <p>"Page not found"</p> }>
                         // Home
@@ -91,28 +91,28 @@ fn AppInner() -> impl IntoView {
 
                         // Components with placeholder pages
                         <Route path=path!("/docs/components/alert-dialog") view=pages::alert_dialog::AlertDialogPage />
-                        <Route path=path!("/docs/components/aspect-ratio") view=ComingSoon />
-                        <Route path=path!("/docs/components/breadcrumb") view=ComingSoon />
-                        <Route path=path!("/docs/components/collapsible") view=ComingSoon />
+                        <Route path=path!("/docs/components/aspect-ratio") view=pages::aspect_ratio::AspectRatioPage />
+                        <Route path=path!("/docs/components/breadcrumb") view=pages::breadcrumb::BreadcrumbPage />
+                        <Route path=path!("/docs/components/collapsible") view=pages::collapsible::CollapsiblePage />
                         <Route path=path!("/docs/components/context-menu") view=pages::context_menu::ContextMenuPage />
                         <Route path=path!("/docs/components/drawer") view=pages::drawer::DrawerPage />
                         <Route path=path!("/docs/components/dropdown-menu") view=pages::dropdown_menu::DropdownMenuPage />
-                        <Route path=path!("/docs/components/form") view=ComingSoon />
+                        <Route path=path!("/docs/components/form") view=pages::form::FormPage />
                         <Route path=path!("/docs/components/hover-card") view=pages::hover_card::HoverCardPage />
-                        <Route path=path!("/docs/components/input-group") view=ComingSoon />
-                        <Route path=path!("/docs/components/kbd") view=ComingSoon />
+                        <Route path=path!("/docs/components/input-group") view=pages::input_group::InputGroupPage />
+                        <Route path=path!("/docs/components/kbd") view=pages::kbd::KbdPage />
                         <Route path=path!("/docs/components/menubar") view=pages::menubar::MenubarPage />
                         <Route path=path!("/docs/components/navigation-menu") view=pages::navigation_menu::NavigationMenuPage />
                         <Route path=path!("/docs/components/otp-field") view=pages::otp_field::OtpFieldPage />
                         <Route path=path!("/docs/components/pagination") view=pages::pagination_page::PaginationPageView />
-                        <Route path=path!("/docs/components/password-toggle") view=ComingSoon />
+                        <Route path=path!("/docs/components/password-toggle") view=pages::password_toggle::PasswordTogglePage />
                         <Route path=path!("/docs/components/radio-group") view=pages::radio_group::RadioGroupPage />
                         <Route path=path!("/docs/components/scroll-area") view=pages::scroll_area::ScrollAreaPage />
                         <Route path=path!("/docs/components/sheet") view=pages::sheet::SheetPage />
-                        <Route path=path!("/docs/components/spinner") view=ComingSoon />
+                        <Route path=path!("/docs/components/spinner") view=pages::spinner::SpinnerPage />
                         <Route path=path!("/docs/components/toast") view=pages::toast::ToastPage />
                         <Route path=path!("/docs/components/toggle-group") view=pages::toggle_group::ToggleGroupPage />
-                        <Route path=path!("/docs/components/visually-hidden") view=ComingSoon />
+                        <Route path=path!("/docs/components/visually-hidden") view=pages::visually_hidden::VisuallyHiddenPage />
                     </Routes>
                     <DocsPagination />
                 </div>
@@ -123,11 +123,3 @@ fn AppInner() -> impl IntoView {
     }
 }
 
-// ---------------------------------------------------------------------------
-// Placeholder for pages not yet implemented
-// ---------------------------------------------------------------------------
-
-#[component]
-fn ComingSoon() -> impl IntoView {
-    view! { <p>"Coming soon"</p> }
-}

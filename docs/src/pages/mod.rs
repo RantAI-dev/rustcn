@@ -45,3 +45,4 @@ pub mod input_group;
 pub mod spinner;
 pub mod password_toggle;
 pub mod visually_hidden;
+pub mod form;
