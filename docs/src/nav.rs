@@ -58,9 +58,10 @@ pub const PAGE_ORDER: &[(&str, &str)] = &[
 
 pub const SIDEBAR_SECTIONS: &[SidebarSection] = &[
     SidebarSection {
-        title: "Getting Started",
+        title: "Sections",
         items: &[
             ("Introduction", "/"),
+            ("Components", "/docs/components/accordion"),
             ("Installation", "/docs/installation"),
             ("Theming", "/docs/theming"),
         ],

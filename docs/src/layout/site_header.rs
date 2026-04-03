@@ -1,8 +1,10 @@
 use leptos::prelude::*;
+use leptos_router::hooks::use_location;
 
 #[component]
 pub fn SiteHeader() -> impl IntoView {
     let mobile_open = expect_context::<RwSignal<bool>>();
+    let location = use_location();
     let (is_dark, set_dark) = signal(false);
 
     let toggle_theme = move |_| {
@@ -37,11 +39,16 @@ pub fn SiteHeader() -> impl IntoView {
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
                     </svg>
-                    "rustcn"
+                    <span class="logo-text">"rustcn"</span>
                 </a>
                 <nav class="site-header-nav">
-                    <a href="/">"Docs"</a>
-                    <a href="/docs/components/button">"Components"</a>
+                    <a href="/" class:nav-active=move || {
+                        let p = location.pathname.get();
+                        p == "/" || (p.starts_with("/docs/") && !p.starts_with("/docs/components/"))
+                    }>"Docs"</a>
+                    <a href="/docs/components/accordion" class:nav-active=move || {
+                        location.pathname.get().starts_with("/docs/components/")
+                    }>"Components"</a>
                 </nav>
                 <div class="site-header-right">
                     <a href="https://github.com/RantAI-dev/rustcn" target="_blank" class="github-link" aria-label="GitHub">

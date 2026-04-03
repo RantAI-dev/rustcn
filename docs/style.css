@@ -121,6 +121,14 @@
   height: var(--header-height);
 }
 
+.site-header-logo .logo-text {
+  @apply lg:hidden;
+}
+
+.site-header-nav a.nav-active {
+  @apply rounded-md border border-border bg-accent px-2 py-0.5;
+}
+
 /* ===== Layout ===== */
 .docs-grid {
   @apply min-h-min flex-1 items-start px-0;
@@ -138,9 +146,25 @@
   top: calc(var(--header-height) + 0.6rem);
   height: calc(100svh - 10rem);
   flex-direction: column;
+  position: relative;
 }
 @media (min-width: 1024px) {
-  .docs-sidebar { display: flex; }
+  .docs-sidebar {
+    display: flex;
+    position: sticky;
+    border-right: 1px solid transparent;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 2rem, black calc(100% - 2rem), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 2rem, black calc(100% - 2rem), transparent 100%);
+  }
+  .docs-sidebar::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, hsl(var(--border)) 2rem, hsl(var(--border)) calc(100% - 2rem), transparent);
+  }
 }
 .docs-sidebar.open {
   @apply flex fixed inset-0 z-[45] bg-background;
@@ -149,14 +173,14 @@
   height: calc(100svh - var(--header-height));
 }
 
-.sidebar-group { @apply py-2; }
+.sidebar-group { @apply py-4; }
 .sidebar-group-label { @apply px-3 py-1.5 text-xs font-medium text-muted-foreground; }
-.sidebar-menu { @apply flex flex-col gap-0.5; }
+.sidebar-menu { @apply flex flex-col gap-1; }
 .sidebar-menu-button {
   @apply relative flex h-[30px] w-fit items-center overflow-visible rounded-md border border-transparent px-2 text-[0.8rem] font-medium text-muted-foreground no-underline transition-colors hover:text-foreground;
 }
 .sidebar-menu-button.active {
-  @apply border-accent bg-accent text-foreground;
+  @apply border-border bg-accent text-foreground;
 }
 
 .sidebar-search {
@@ -204,11 +228,15 @@
 }
 
 .docs-toc-title {
-  @apply text-xs font-semibold text-foreground uppercase tracking-wider mb-3;
+  @apply text-xs font-semibold text-foreground tracking-wider mb-3;
 }
 
 .docs-toc a {
-  @apply block py-1 text-xs text-muted-foreground hover:text-foreground transition-colors no-underline;
+  @apply block py-1 text-[0.8rem] text-muted-foreground hover:text-foreground transition-colors no-underline;
+}
+
+.docs-toc a.active {
+  @apply font-medium text-foreground;
 }
 
 .docs-toc a.indent {
