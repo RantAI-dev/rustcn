@@ -375,6 +375,333 @@
   @apply border-primary/50 bg-background focus-visible:ring-ring/50 block size-4 rounded-full border shadow transition-colors focus-visible:ring-3 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50;
 }
 
+/* MARK: Alert Dialog */
+.cn-alert-dialog-overlay {
+  @apply data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 bg-black/10 duration-100;
+}
+
+.cn-alert-dialog-content {
+  @apply bg-popover text-popover-foreground data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 ring-foreground/10 grid max-w-[calc(100%-2rem)] gap-4 rounded-xl p-4 text-sm ring-1 duration-100 sm:max-w-sm;
+}
+
+.cn-alert-dialog-header {
+  @apply gap-2;
+}
+
+.cn-alert-dialog-footer {
+  @apply flex flex-col-reverse gap-2 group-data-[size=sm]/alert-dialog-content:grid group-data-[size=sm]/alert-dialog-content:grid-cols-2 sm:flex-row sm:justify-end;
+}
+
+.cn-alert-dialog-title {
+  @apply text-base leading-none font-medium;
+}
+
+.cn-alert-dialog-description {
+  @apply text-muted-foreground *:[a]:hover:text-foreground text-sm *:[a]:underline *:[a]:underline-offset-3;
+}
+
+.cn-alert-dialog-action {
+}
+
+.cn-alert-dialog-cancel {
+}
+
+.cn-alert-dialog-media {
+}
+
+/* MARK: Breadcrumb */
+.cn-breadcrumb {
+}
+
+.cn-breadcrumb-list {
+  @apply text-muted-foreground text-sm gap-1.5;
+}
+
+.cn-breadcrumb-item {
+  @apply gap-1.5;
+}
+
+.cn-breadcrumb-link {
+  @apply text-muted-foreground hover:text-foreground transition-colors;
+}
+
+.cn-breadcrumb-page {
+  @apply text-foreground font-normal;
+}
+
+.cn-breadcrumb-separator {
+  @apply text-muted-foreground [&>svg]:size-3.5;
+}
+
+.cn-breadcrumb-ellipsis {
+  @apply size-9;
+}
+
+/* MARK: Context Menu */
+.cn-menu-target {
+  @apply bg-popover text-popover-foreground ring-foreground/10 rounded-lg p-1 text-sm shadow-md ring-1;
+}
+
+.cn-context-menu-content {
+}
+
+.cn-context-menu-item {
+  @apply rounded-md px-2 py-1.5 text-sm outline-hidden transition-colors focus:bg-accent focus:text-accent-foreground data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-destructive data-[inset]:pl-8 [&_svg:not([class*='size-'])]:size-4 [&_svg]:text-muted-foreground;
+}
+
+.cn-context-menu-checkbox-item {
+  @apply rounded-md py-1.5 pr-2 pl-8 text-sm outline-hidden transition-colors focus:bg-accent focus:text-accent-foreground;
+}
+
+.cn-context-menu-radio-item {
+  @apply rounded-md py-1.5 pr-2 pl-8 text-sm outline-hidden transition-colors focus:bg-accent focus:text-accent-foreground;
+}
+
+.cn-context-menu-label {
+  @apply px-2 py-1.5 text-sm font-semibold data-[inset]:pl-8;
+}
+
+.cn-context-menu-separator {
+  @apply bg-border -mx-1 my-1 h-px;
+}
+
+.cn-context-menu-shortcut {
+  @apply text-muted-foreground ml-auto text-xs tracking-widest;
+}
+
+.cn-context-menu-sub-trigger {
+  @apply rounded-md px-2 py-1.5 text-sm outline-hidden transition-colors focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground data-[inset]:pl-8;
+}
+
+.cn-context-menu-sub-content {
+  @apply bg-popover text-popover-foreground ring-foreground/10 rounded-lg p-1 text-sm shadow-lg ring-1;
+}
+
+/* MARK: Drawer */
+.cn-drawer-overlay {
+  @apply data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 bg-black/10 duration-150;
+}
+
+.cn-drawer-content {
+  @apply bg-popover text-popover-foreground flex flex-col gap-4 text-sm duration-150 data-[vaul-drawer-direction=bottom]:inset-x-0 data-[vaul-drawer-direction=bottom]:bottom-0 data-[vaul-drawer-direction=bottom]:max-h-[80vh] data-[vaul-drawer-direction=bottom]:rounded-t-xl data-[vaul-drawer-direction=bottom]:border-t;
+}
+
+.cn-drawer-handle {
+  @apply bg-muted mt-4 h-1.5 w-10 rounded-full;
+}
+
+.cn-drawer-header {
+  @apply gap-0.5 p-4;
+}
+
+.cn-drawer-footer {
+  @apply gap-2 p-4;
+}
+
+.cn-drawer-title {
+  @apply text-foreground text-base font-medium;
+}
+
+.cn-drawer-description {
+  @apply text-muted-foreground text-sm;
+}
+
+/* MARK: Dropdown Menu */
+.cn-dropdown-menu-content {
+}
+
+.cn-dropdown-menu-item {
+  @apply rounded-md px-2 py-1.5 text-sm outline-hidden transition-colors focus:bg-accent focus:text-accent-foreground data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-destructive data-[inset]:pl-8 [&_svg:not([class*='size-'])]:size-4 [&_svg]:text-muted-foreground;
+}
+
+.cn-dropdown-menu-checkbox-item {
+  @apply rounded-md py-1.5 pr-2 pl-8 text-sm outline-hidden transition-colors focus:bg-accent focus:text-accent-foreground;
+}
+
+.cn-dropdown-menu-radio-item {
+  @apply rounded-md py-1.5 pr-2 pl-8 text-sm outline-hidden transition-colors focus:bg-accent focus:text-accent-foreground;
+}
+
+.cn-dropdown-menu-label {
+  @apply px-2 py-1.5 text-sm font-semibold data-[inset]:pl-8;
+}
+
+.cn-dropdown-menu-separator {
+  @apply bg-border -mx-1 my-1 h-px;
+}
+
+.cn-dropdown-menu-shortcut {
+  @apply text-muted-foreground ml-auto text-xs tracking-widest;
+}
+
+.cn-dropdown-menu-sub-trigger {
+  @apply rounded-md px-2 py-1.5 text-sm outline-hidden transition-colors focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground data-[inset]:pl-8;
+}
+
+.cn-dropdown-menu-sub-content {
+  @apply bg-popover text-popover-foreground ring-foreground/10 rounded-lg p-1 text-sm shadow-lg ring-1;
+}
+
+/* MARK: Form */
+.cn-field {
+  @apply grid gap-2;
+}
+
+.cn-field-title {
+  @apply text-sm font-medium;
+}
+
+.cn-field-error {
+  @apply text-destructive text-sm;
+}
+
+/* MARK: Hover Card */
+.cn-hover-card-content {
+  @apply data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 bg-popover text-popover-foreground ring-foreground/10 w-64 rounded-lg p-4 text-sm shadow-md ring-1 duration-100;
+}
+
+/* MARK: Input Group */
+.cn-input-group {
+  @apply border-input rounded-lg border transition-colors focus-within:border-ring focus-within:ring-ring/50 focus-within:ring-3;
+}
+
+.cn-input-group-addon {
+  @apply text-muted-foreground px-2.5 [&_svg:not([class*='size-'])]:size-4;
+}
+
+.cn-input-group-text {
+  @apply text-muted-foreground text-sm [&_svg:not([class*='size-'])]:size-4;
+}
+
+/* MARK: Input OTP */
+.cn-input-otp {
+  @apply gap-2;
+}
+
+.cn-input-otp-group {
+  @apply gap-1;
+}
+
+.cn-input-otp-slot {
+  @apply border-input h-9 w-9 rounded-md border text-center text-sm shadow-xs transition-all first:rounded-l-lg first:border-l last:rounded-r-lg aria-[selected]:bg-accent aria-[selected]:text-accent-foreground;
+}
+
+.cn-input-otp-separator {
+  @apply text-muted-foreground;
+}
+
+/* MARK: Kbd */
+.cn-kbd {
+  @apply bg-muted text-muted-foreground rounded-md border px-1.5 py-0.5 text-xs font-medium font-mono;
+}
+
+.cn-kbd-group {
+  @apply gap-0.5;
+}
+
+/* MARK: Menubar */
+.cn-menubar {
+  @apply bg-background rounded-lg border px-1 py-0.5 shadow-xs;
+}
+
+.cn-menubar-trigger {
+  @apply rounded-md px-2 py-1 text-sm font-medium outline-hidden transition-colors focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground;
+}
+
+.cn-menubar-content {
+}
+
+.cn-menubar-item {
+  @apply rounded-md px-2 py-1.5 text-sm outline-hidden transition-colors focus:bg-accent focus:text-accent-foreground data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-destructive data-[inset]:pl-8 [&_svg:not([class*='size-'])]:size-4 [&_svg]:text-muted-foreground;
+}
+
+.cn-menubar-checkbox-item {
+  @apply rounded-md py-1.5 pr-2 pl-8 text-sm outline-hidden transition-colors focus:bg-accent focus:text-accent-foreground;
+}
+
+.cn-menubar-radio-item {
+  @apply rounded-md py-1.5 pr-2 pl-8 text-sm outline-hidden transition-colors focus:bg-accent focus:text-accent-foreground;
+}
+
+.cn-menubar-label {
+  @apply px-2 py-1.5 text-sm font-semibold data-[inset]:pl-8;
+}
+
+.cn-menubar-separator {
+  @apply bg-border -mx-1 my-1 h-px;
+}
+
+.cn-menubar-shortcut {
+  @apply text-muted-foreground ml-auto text-xs tracking-widest;
+}
+
+.cn-menubar-sub-trigger {
+  @apply rounded-md px-2 py-1.5 text-sm outline-hidden transition-colors focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground data-[inset]:pl-8;
+}
+
+.cn-menubar-sub-content {
+  @apply bg-popover text-popover-foreground ring-foreground/10 rounded-lg p-1 text-sm shadow-lg ring-1;
+}
+
+/* MARK: Navigation Menu */
+.cn-navigation-menu {
+}
+
+.cn-navigation-menu-list {
+}
+
+.cn-navigation-menu-item {
+}
+
+.cn-navigation-menu-trigger {
+  @apply bg-background hover:bg-accent hover:text-accent-foreground inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium outline-hidden transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 data-[state=open]:bg-accent/50 [&_svg:not([class*='size-'])]:size-4 [&_svg]:text-muted-foreground;
+}
+
+.cn-navigation-menu-content {
+  @apply absolute top-0 left-0 w-full p-2;
+}
+
+.cn-navigation-menu-link {
+  @apply block rounded-md p-3 text-sm leading-none no-underline outline-hidden transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground;
+}
+
+.cn-navigation-menu-viewport-wrapper {
+}
+
+.cn-navigation-menu-viewport {
+  @apply data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 bg-popover text-popover-foreground ring-foreground/10 relative mt-1.5 h-(--leptix-navigation-menu-viewport-height) w-full overflow-hidden rounded-lg ring-1 shadow-md duration-100 md:w-[var(--leptix-navigation-menu-viewport-width)];
+}
+
+.cn-navigation-menu-indicator {
+  @apply data-[state=visible]:animate-in data-[state=hidden]:animate-out data-[state=hidden]:fade-out data-[state=visible]:fade-in top-full z-10 flex h-1.5 items-end justify-center overflow-hidden;
+}
+
+/* MARK: Pagination */
+.cn-pagination {
+}
+
+.cn-pagination-content {
+}
+
+.cn-pagination-item {
+}
+
+.cn-pagination-link {
+  @apply inline-flex items-center justify-center rounded-lg border border-transparent px-3 py-1.5 text-sm font-medium transition-colors hover:bg-muted hover:text-foreground data-[active]:border-border data-[active]:bg-background;
+}
+
+.cn-pagination-previous {
+  @apply inline-flex items-center justify-center rounded-lg border border-transparent px-3 py-1.5 text-sm font-medium transition-colors hover:bg-muted hover:text-foreground;
+}
+
+.cn-pagination-next {
+  @apply inline-flex items-center justify-center rounded-lg border border-transparent px-3 py-1.5 text-sm font-medium transition-colors hover:bg-muted hover:text-foreground;
+}
+
+.cn-pagination-ellipsis {
+  @apply size-8 text-muted-foreground;
+}
+
 /* MARK: Sheet */
 .cn-sheet-overlay {
   @apply bg-black/10 duration-150;
@@ -402,6 +729,30 @@
 
 .cn-sheet-description {
   @apply text-muted-foreground text-sm;
+}
+
+/* MARK: Toast */
+.cn-toast {
+  @apply bg-background text-foreground ring-foreground/10 group pointer-events-auto relative flex w-full items-center justify-between gap-4 overflow-hidden rounded-lg p-4 shadow-lg ring-1 transition-all;
+}
+
+.cn-toast-title {
+  @apply text-sm font-semibold;
+}
+
+.cn-toast-description {
+  @apply text-sm opacity-90;
+}
+
+.cn-toast-action {
+  @apply inline-flex items-center justify-center rounded-md border bg-transparent px-3 py-1 text-sm font-medium transition-colors hover:bg-secondary focus:ring-1 focus:ring-ring;
+}
+
+.cn-toast-close {
+  @apply absolute top-1 right-1 rounded-md p-1 text-foreground/50 opacity-0 transition-opacity hover:text-foreground group-hover:opacity-100;
+}
+
+.cn-toast-viewport {
 }
 
 /* MARK: Font Heading */
