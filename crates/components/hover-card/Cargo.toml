@@ -1,0 +1,15 @@
+[package]
+name = "rustcn-hover-card"
+description = "RustCN HoverCard component — shadcn/ui HoverCard port for Leptos."
+
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+version.workspace = true
+
+[dependencies]
+rustcn-core.workspace = true
+leptix-hover-card.workspace = true
+leptos.workspace = true
+leptos-node-ref.workspace = true

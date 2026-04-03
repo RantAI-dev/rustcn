@@ -1,0 +1,15 @@
+[package]
+name = "rustcn-aspect-ratio"
+description = "RustCN AspectRatio component — shadcn/ui AspectRatio port for Leptos."
+
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+version.workspace = true
+
+[dependencies]
+rustcn-core.workspace = true
+leptix-aspect-ratio.workspace = true
+leptos.workspace = true
+leptos-node-ref.workspace = true

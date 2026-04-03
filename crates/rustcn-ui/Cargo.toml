@@ -1,0 +1,115 @@
+[package]
+name = "rustcn-ui"
+description = "RustCN UI — shadcn/ui port for Leptos. Beautifully designed components built on Leptix primitives."
+
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+version.workspace = true
+
+[features]
+default = [
+    "button", "card", "input", "textarea", "badge", "alert", "skeleton",
+    "label", "separator", "aspect-ratio", "progress", "avatar",
+    "checkbox", "switch", "radio-group", "slider", "toggle", "toggle-group",
+    "accordion", "tabs", "collapsible", "scroll-area",
+    "dialog", "alert-dialog", "popover", "tooltip", "hover-card", "sheet",
+    "dropdown-menu", "context-menu", "menubar", "select", "navigation-menu", "toast",
+    "table", "breadcrumb", "pagination", "drawer", "kbd", "spinner", "input-group",
+    "form", "otp-field", "password-toggle", "visually-hidden",
+]
+full = ["default"]
+button = ["dep:rustcn-button"]
+card = ["dep:rustcn-card"]
+input = ["dep:rustcn-input"]
+textarea = ["dep:rustcn-textarea"]
+badge = ["dep:rustcn-badge"]
+alert = ["dep:rustcn-alert"]
+skeleton = ["dep:rustcn-skeleton"]
+label = ["dep:rustcn-label"]
+separator = ["dep:rustcn-separator"]
+aspect-ratio = ["dep:rustcn-aspect-ratio"]
+progress = ["dep:rustcn-progress"]
+avatar = ["dep:rustcn-avatar"]
+checkbox = ["dep:rustcn-checkbox"]
+switch = ["dep:rustcn-switch"]
+radio-group = ["dep:rustcn-radio-group"]
+slider = ["dep:rustcn-slider"]
+toggle = ["dep:rustcn-toggle"]
+toggle-group = ["dep:rustcn-toggle-group"]
+accordion = ["dep:rustcn-accordion"]
+tabs = ["dep:rustcn-tabs"]
+collapsible = ["dep:rustcn-collapsible"]
+scroll-area = ["dep:rustcn-scroll-area"]
+dialog = ["dep:rustcn-dialog"]
+alert-dialog = ["dep:rustcn-alert-dialog"]
+popover = ["dep:rustcn-popover"]
+tooltip = ["dep:rustcn-tooltip"]
+hover-card = ["dep:rustcn-hover-card"]
+sheet = ["dep:rustcn-sheet"]
+dropdown-menu = ["dep:rustcn-dropdown-menu"]
+context-menu = ["dep:rustcn-context-menu"]
+menubar = ["dep:rustcn-menubar"]
+select = ["dep:rustcn-select"]
+navigation-menu = ["dep:rustcn-navigation-menu"]
+toast = ["dep:rustcn-toast"]
+table = ["dep:rustcn-table"]
+breadcrumb = ["dep:rustcn-breadcrumb"]
+pagination = ["dep:rustcn-pagination"]
+drawer = ["dep:rustcn-drawer"]
+kbd = ["dep:rustcn-kbd"]
+spinner = ["dep:rustcn-spinner"]
+input-group = ["dep:rustcn-input-group"]
+form = ["dep:rustcn-form"]
+otp-field = ["dep:rustcn-otp-field"]
+password-toggle = ["dep:rustcn-password-toggle"]
+visually-hidden = ["dep:rustcn-visually-hidden"]
+
+[dependencies]
+rustcn-core.workspace = true
+rustcn-button = { path = "../components/button", optional = true }
+rustcn-card = { path = "../components/card", optional = true }
+rustcn-input = { path = "../components/input", optional = true }
+rustcn-textarea = { path = "../components/textarea", optional = true }
+rustcn-badge = { path = "../components/badge", optional = true }
+rustcn-alert = { path = "../components/alert", optional = true }
+rustcn-skeleton = { path = "../components/skeleton", optional = true }
+rustcn-label = { path = "../components/label", optional = true }
+rustcn-separator = { path = "../components/separator", optional = true }
+rustcn-aspect-ratio = { path = "../components/aspect-ratio", optional = true }
+rustcn-progress = { path = "../components/progress", optional = true }
+rustcn-avatar = { path = "../components/avatar", optional = true }
+rustcn-checkbox = { path = "../components/checkbox", optional = true }
+rustcn-switch = { path = "../components/switch", optional = true }
+rustcn-radio-group = { path = "../components/radio-group", optional = true }
+rustcn-slider = { path = "../components/slider", optional = true }
+rustcn-toggle = { path = "../components/toggle", optional = true }
+rustcn-toggle-group = { path = "../components/toggle-group", optional = true }
+rustcn-accordion = { path = "../components/accordion", optional = true }
+rustcn-tabs = { path = "../components/tabs", optional = true }
+rustcn-collapsible = { path = "../components/collapsible", optional = true }
+rustcn-scroll-area = { path = "../components/scroll-area", optional = true }
+rustcn-dialog = { path = "../components/dialog", optional = true }
+rustcn-alert-dialog = { path = "../components/alert-dialog", optional = true }
+rustcn-popover = { path = "../components/popover", optional = true }
+rustcn-tooltip = { path = "../components/tooltip", optional = true }
+rustcn-hover-card = { path = "../components/hover-card", optional = true }
+rustcn-sheet = { path = "../components/sheet", optional = true }
+rustcn-dropdown-menu = { path = "../components/dropdown-menu", optional = true }
+rustcn-context-menu = { path = "../components/context-menu", optional = true }
+rustcn-menubar = { path = "../components/menubar-menu", optional = true }
+rustcn-select = { path = "../components/select", optional = true }
+rustcn-navigation-menu = { path = "../components/navigation-menu", optional = true }
+rustcn-toast = { path = "../components/toast", optional = true }
+rustcn-table = { path = "../components/table", optional = true }
+rustcn-breadcrumb = { path = "../components/breadcrumb", optional = true }
+rustcn-pagination = { path = "../components/pagination", optional = true }
+rustcn-drawer = { path = "../components/drawer", optional = true }
+rustcn-kbd = { path = "../components/kbd", optional = true }
+rustcn-spinner = { path = "../components/spinner", optional = true }
+rustcn-input-group = { path = "../components/input-group", optional = true }
+rustcn-form = { path = "../components/form", optional = true }
+rustcn-otp-field = { path = "../components/otp-field", optional = true }
+rustcn-password-toggle = { path = "../components/password-toggle", optional = true }
+rustcn-visually-hidden = { path = "../components/visually-hidden", optional = true }

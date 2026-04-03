@@ -1,0 +1,59 @@
+[workspace]
+members = [
+    "crates/rustcn-core",
+    "crates/rustcn-ui",
+    "crates/components/*",
+    "docs",
+]
+resolver = "3"
+
+[workspace.package]
+authors = ["Rantai Dev <dev@rantai.dev>"]
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/RantAI-dev/rustcn"
+version = "0.1.0"
+keywords = ["leptos", "ui", "components", "shadcn", "tailwind"]
+categories = ["gui", "wasm", "web-programming"]
+
+[workspace.dependencies]
+leptos = "0.8"
+leptos-node-ref = "0.2"
+leptos-maybe-callback = "0.2"
+leptix-core = "0.1"
+leptix-label = "0.1"
+leptix-separator = "0.1"
+leptix-aspect-ratio = "0.1"
+leptix-progress = "0.1"
+leptix-avatar = "0.1"
+leptix-checkbox = "0.1"
+leptix-switch = "0.1"
+leptix-radio-group = "0.1"
+leptix-toggle = "0.1"
+leptix-toggle-group = "0.1"
+leptix-accordion = "0.1"
+leptix-tabs = "0.1"
+leptix-collapsible = "0.1"
+leptix-slider = "0.1"
+leptix-scroll-area = "0.1"
+leptix-dialog = "0.1"
+leptix-alert-dialog = "0.1"
+leptix-popover = "0.1"
+leptix-tooltip = "0.1"
+leptix-hover-card = "0.1"
+leptix-toolbar = "0.1"
+leptix-dropdown-menu = "0.1"
+leptix-context-menu = "0.1"
+leptix-menubar = "0.1"
+leptix-select = "0.1"
+leptix-navigation-menu = "0.1"
+leptix-toast = "0.1"
+leptix-form = "0.1"
+leptix-otp-field = "0.1"
+leptix-password-toggle = "0.1"
+leptix-visually-hidden = "0.1"
+tailwind_fuse = { version = "0.3", features = ["variant"] }
+rustcn-core = { path = "crates/rustcn-core", version = "0.1" }
+
+[profile.dev]
+debug = false

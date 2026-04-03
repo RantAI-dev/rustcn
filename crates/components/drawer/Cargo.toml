@@ -1,0 +1,15 @@
+[package]
+name = "rustcn-drawer"
+description = "RustCN Drawer component — shadcn/ui Drawer port for Leptos."
+
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+version.workspace = true
+
+[dependencies]
+rustcn-core.workspace = true
+leptix-dialog.workspace = true
+leptos.workspace = true
+leptos-node-ref.workspace = true

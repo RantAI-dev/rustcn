@@ -1,0 +1,15 @@
+[package]
+name = "rustcn-separator"
+description = "RustCN Separator component — shadcn/ui Separator port for Leptos."
+
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+version.workspace = true
+
+[dependencies]
+rustcn-core.workspace = true
+leptix-separator.workspace = true
+leptos.workspace = true
+leptos-node-ref.workspace = true

@@ -1,0 +1,15 @@
+[package]
+name = "rustcn-select"
+description = "RustCN Select component — shadcn/ui Select port for Leptos."
+
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+version.workspace = true
+
+[dependencies]
+rustcn-core.workspace = true
+leptix-select.workspace = true
+leptos.workspace = true
+leptos-node-ref.workspace = true

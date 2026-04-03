@@ -1,0 +1,15 @@
+[package]
+name = "rustcn-checkbox"
+description = "RustCN Checkbox component — shadcn/ui Checkbox port for Leptos."
+
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+version.workspace = true
+
+[dependencies]
+rustcn-core.workspace = true
+leptix-checkbox.workspace = true
+leptos.workspace = true
+leptos-node-ref.workspace = true

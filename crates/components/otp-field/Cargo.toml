@@ -1,0 +1,15 @@
+[package]
+name = "rustcn-otp-field"
+description = "RustCN OTP Field component — shadcn/ui InputOTP port for Leptos."
+
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+version.workspace = true
+
+[dependencies]
+rustcn-core.workspace = true
+leptix-otp-field.workspace = true
+leptos.workspace = true
+leptos-node-ref.workspace = true

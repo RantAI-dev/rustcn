@@ -1,0 +1,15 @@
+[package]
+name = "rustcn-collapsible"
+description = "RustCN Collapsible component — shadcn/ui Collapsible port for Leptos."
+
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+version.workspace = true
+
+[dependencies]
+rustcn-core.workspace = true
+leptix-collapsible.workspace = true
+leptos.workspace = true
+leptos-node-ref.workspace = true

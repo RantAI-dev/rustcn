@@ -1,0 +1,25 @@
+[package]
+name = "rustcn-docs"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+leptos = { version = "0.8", features = ["csr"] }
+leptos_router = "0.8"
+console_error_panic_hook = "0.1"
+rustcn-ui = { path = "../crates/rustcn-ui" }
+rustcn-core = { path = "../crates/rustcn-core" }
+leptix-core = { workspace = true }
+wasm-bindgen = "0.2"
+web-sys = { version = "0.3", features = [
+    "Clipboard",
+    "Document",
+    "Element",
+    "HtmlElement",
+    "HtmlInputElement",
+    "Navigator",
+    "Node",
+    "NodeList",
+    "Window",
+] }

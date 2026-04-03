@@ -1,0 +1,15 @@
+[package]
+name = "rustcn-tooltip"
+description = "RustCN Tooltip component — shadcn/ui Tooltip port for Leptos."
+
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+version.workspace = true
+
+[dependencies]
+rustcn-core.workspace = true
+leptix-tooltip.workspace = true
+leptos.workspace = true
+leptos-node-ref.workspace = true

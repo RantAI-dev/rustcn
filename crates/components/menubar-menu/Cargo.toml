@@ -1,0 +1,16 @@
+[package]
+name = "rustcn-menubar"
+description = "RustCN Menubar component — shadcn/ui Menubar port for Leptos."
+
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+version.workspace = true
+
+[dependencies]
+rustcn-core.workspace = true
+leptix-menubar.workspace = true
+leptix-core.workspace = true
+leptos.workspace = true
+leptos-node-ref.workspace = true

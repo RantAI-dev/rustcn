@@ -1,0 +1,16 @@
+[package]
+name = "rustcn-tabs"
+description = "RustCN Tabs component — shadcn/ui Tabs port for Leptos."
+
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+version.workspace = true
+
+[dependencies]
+rustcn-core.workspace = true
+leptix-tabs.workspace = true
+leptix-core.workspace = true
+leptos.workspace = true
+leptos-node-ref.workspace = true

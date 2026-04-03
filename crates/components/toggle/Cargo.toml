@@ -1,0 +1,15 @@
+[package]
+name = "rustcn-toggle"
+description = "RustCN Toggle component — shadcn/ui Toggle port for Leptos."
+
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+version.workspace = true
+
+[dependencies]
+rustcn-core.workspace = true
+leptix-toggle.workspace = true
+leptos.workspace = true
+leptos-node-ref.workspace = true
