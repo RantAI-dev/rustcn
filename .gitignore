@@ -1,3 +1,6 @@
 /target
 shadcn-ref/
 Cargo.lock
+docs/dist/
+docs/node_modules/
+docs/.tailwind-out.css

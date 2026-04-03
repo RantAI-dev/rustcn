@@ -11,7 +11,7 @@ pub fn DocsSidebar() -> impl IntoView {
 
     view! {
         <nav class="docs-sidebar" class:open=move || mobile_open.get()>
-            <div class="overflow-y-auto overflow-x-hidden px-4 pt-6 no-scrollbar">
+            <div class="docs-sidebar-inner no-scrollbar">
                 <div class="sidebar-search">
                     <input
                         type="text"
@@ -24,10 +24,11 @@ pub fn DocsSidebar() -> impl IntoView {
                 </div>
 
                 {SIDEBAR_SECTIONS.iter().map(|section| {
+                    let section_title = section.title.to_string();
                     view! {
-                        <div class="sidebar-group">
+                        <section class="sidebar-group">
                             <div class="sidebar-group-label">{section.title}</div>
-                            <div class="sidebar-menu">
+                            <div class="sidebar-menu" aria-label=section_title>
                                 {section.items.iter().map(|(title, href)| {
                                     let href_owned = href.to_string();
                                     let title_lower = title.to_lowercase();
@@ -49,12 +50,12 @@ pub fn DocsSidebar() -> impl IntoView {
                                                 if q.is_empty() || title_lower.contains(&q) { "flex" } else { "none" }
                                             }
                                         >
-                                            {*title}
+                                            <span class="sidebar-menu-button-text">{*title}</span>
                                         </a>
                                     }
                                 }).collect_view()}
                             </div>
-                        </div>
+                        </section>
                     }
                 }).collect_view()}
             </div>
