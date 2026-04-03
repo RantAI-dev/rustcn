@@ -34,6 +34,7 @@ pub const PAGE_ORDER: &[(&str, &str)] = &[
     ("Navigation Menu", "/docs/components/navigation-menu"),
     ("OTP Field", "/docs/components/otp-field"),
     ("Pagination", "/docs/components/pagination"),
+    ("Password Toggle", "/docs/components/password-toggle"),
     ("Popover", "/docs/components/popover"),
     ("Progress", "/docs/components/progress"),
     ("Radio Group", "/docs/components/radio-group"),
@@ -52,6 +53,7 @@ pub const PAGE_ORDER: &[(&str, &str)] = &[
     ("Toggle", "/docs/components/toggle"),
     ("Toggle Group", "/docs/components/toggle-group"),
     ("Tooltip", "/docs/components/tooltip"),
+    ("Visually Hidden", "/docs/components/visually-hidden"),
 ];
 
 pub const SIDEBAR_SECTIONS: &[SidebarSection] = &[
@@ -91,6 +93,7 @@ pub const SIDEBAR_SECTIONS: &[SidebarSection] = &[
             ("Navigation Menu", "/docs/components/navigation-menu"),
             ("OTP Field", "/docs/components/otp-field"),
             ("Pagination", "/docs/components/pagination"),
+            ("Password Toggle", "/docs/components/password-toggle"),
             ("Popover", "/docs/components/popover"),
             ("Progress", "/docs/components/progress"),
             ("Radio Group", "/docs/components/radio-group"),
@@ -109,6 +112,7 @@ pub const SIDEBAR_SECTIONS: &[SidebarSection] = &[
             ("Toggle", "/docs/components/toggle"),
             ("Toggle Group", "/docs/components/toggle-group"),
             ("Tooltip", "/docs/components/tooltip"),
+            ("Visually Hidden", "/docs/components/visually-hidden"),
         ],
     },
 ];

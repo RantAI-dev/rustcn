@@ -105,12 +105,14 @@ fn AppInner() -> impl IntoView {
                         <Route path=path!("/docs/components/navigation-menu") view=ComingSoon />
                         <Route path=path!("/docs/components/otp-field") view=ComingSoon />
                         <Route path=path!("/docs/components/pagination") view=ComingSoon />
+                        <Route path=path!("/docs/components/password-toggle") view=ComingSoon />
                         <Route path=path!("/docs/components/radio-group") view=ComingSoon />
                         <Route path=path!("/docs/components/scroll-area") view=ComingSoon />
                         <Route path=path!("/docs/components/sheet") view=ComingSoon />
                         <Route path=path!("/docs/components/spinner") view=ComingSoon />
                         <Route path=path!("/docs/components/toast") view=ComingSoon />
                         <Route path=path!("/docs/components/toggle-group") view=ComingSoon />
+                        <Route path=path!("/docs/components/visually-hidden") view=ComingSoon />
                     </Routes>
                     <DocsPagination />
                 </div>
