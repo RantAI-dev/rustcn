@@ -31,9 +31,19 @@ pub fn DocsSidebar() -> impl IntoView {
                                 {section.items.iter().map(|(title, href)| {
                                     let href_owned = href.to_string();
                                     let title_lower = title.to_lowercase();
+                                    let is_components_link = *href == "/docs/components/accordion" && *title == "Components";
                                     view! {
                                         <a href=*href class="sidebar-menu-button"
-                                            class:active=move || location.pathname.get() == href_owned
+                                            class:active=move || {
+                                                let path = location.pathname.get();
+                                                if is_components_link {
+                                                    path.starts_with("/docs/components")
+                                                } else if href_owned == "/" {
+                                                    path == "/"
+                                                } else {
+                                                    path == href_owned
+                                                }
+                                            }
                                             style:display=move || {
                                                 let q = search.get();
                                                 if q.is_empty() || title_lower.contains(&q) { "flex" } else { "none" }

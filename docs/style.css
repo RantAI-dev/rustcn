@@ -69,7 +69,7 @@
     --input: 240 5.9% 90%;
     --ring: 240 5.9% 10%;
     --radius: 0.5rem;
-    --sidebar-width: calc(var(--spacing, 0.25rem) * 56);
+    --sidebar-width: 14rem;
     --header-height: 3.5rem;
     --top-spacing: 0;
   }
@@ -144,17 +144,13 @@
 .docs-sidebar {
   @apply sticky z-30 hidden overscroll-none bg-transparent;
   top: calc(var(--header-height) + 0.6rem);
-  height: calc(100svh - 10rem);
+  height: calc(100svh - var(--header-height) - 2rem);
   flex-direction: column;
-  position: relative;
 }
 @media (min-width: 1024px) {
   .docs-sidebar {
     display: flex;
     position: sticky;
-    border-right: 1px solid transparent;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 2rem, black calc(100% - 2rem), transparent 100%);
-    mask-image: linear-gradient(to bottom, transparent 0%, black 2rem, black calc(100% - 2rem), transparent 100%);
   }
   .docs-sidebar::after {
     content: "";

@@ -49,11 +49,11 @@ fn AppInner() -> impl IntoView {
 
     view! {
         <SiteHeader />
+        <div class="sidebar-overlay"
+            class:open=move || mobile_open.get()
+            on:click=move |_| mobile_open.set(false)
+        />
         <div class="docs-grid">
-            <div class="sidebar-overlay"
-                class:open=move || mobile_open.get()
-                on:click=move |_| mobile_open.set(false)
-            />
             <DocsSidebar />
             <div class="docs-page-layout">
                 <div class="docs-content component-page">
