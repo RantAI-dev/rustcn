@@ -1,16 +1,15 @@
 use leptos::prelude::*;
 use rustcn_ui::dialog::*;
 use rustcn_ui::button::Button;
-use crate::CodeBlock;
+use crate::layout::{PageHeader, ComponentPreview, CodeBlock};
 
 #[component]
 pub fn DialogPage() -> impl IntoView {
     view! {
-        <h1>"Dialog"</h1>
-        <p class="description">"A window overlaid on either the primary window or another dialog window, rendering the content underneath inert."</p>
+        <PageHeader title="Dialog" description="A window overlaid on either the primary window or another dialog window, rendering the content underneath inert." />
 
         <h2 id="preview">"Preview"</h2>
-        <div class="preview-box">
+        <ComponentPreview code=PREVIEW_CODE>
             <Dialog>
                 <DialogTrigger>
                     <Button>"Open Dialog"</Button>
@@ -28,13 +27,29 @@ pub fn DialogPage() -> impl IntoView {
                     </DialogFooter>
                 </DialogContent>
             </Dialog>
-        </div>
+        </ComponentPreview>
 
         <h2 id="installation">"Installation"</h2>
-        <CodeBlock code="cargo add rustcn-dialog rustcn-button".to_string() lang="bash".to_string() />
+        <CodeBlock code=INSTALL_CODE lang="bash".to_string() />
 
         <h2 id="usage">"Usage"</h2>
-        <CodeBlock code=r#"use rustcn_ui::dialog::*;
+        <CodeBlock code=USAGE_CODE />
+    }
+}
+
+const PREVIEW_CODE: &str = r#"<Dialog>
+    <DialogTrigger><Button>"Open"</Button></DialogTrigger>
+    <DialogContent>
+        <DialogHeader>
+            <DialogTitle>"Are you sure?"</DialogTitle>
+            <DialogDescription>"This action cannot be undone."</DialogDescription>
+        </DialogHeader>
+    </DialogContent>
+</Dialog>"#;
+
+const INSTALL_CODE: &str = "cargo add rustcn-dialog rustcn-button";
+
+const USAGE_CODE: &str = r#"use rustcn_ui::dialog::*;
 use rustcn_ui::button::Button;
 
 view! {
@@ -47,6 +62,4 @@ view! {
             </DialogHeader>
         </DialogContent>
     </Dialog>
-}"#.to_string() />
-    }
-}
+}"#;

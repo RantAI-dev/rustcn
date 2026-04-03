@@ -1,15 +1,14 @@
 use leptos::prelude::*;
 use rustcn_ui::accordion::*;
-use crate::CodeBlock;
+use crate::layout::{PageHeader, ComponentPreview, CodeBlock};
 
 #[component]
 pub fn AccordionPage() -> impl IntoView {
     view! {
-        <h1>"Accordion"</h1>
-        <p class="description">"A vertically stacked set of interactive headings that each reveal an associated section of content."</p>
+        <PageHeader title="Accordion" description="A vertically stacked set of interactive headings that each reveal an associated section of content." />
 
         <h2 id="preview">"Preview"</h2>
-        <div class="preview-box">
+        <ComponentPreview code=PREVIEW_CODE>
             <div style="max-width:28rem;width:100%">
                 <Accordion r#type=AccordionType::Single collapsible=true default_value=vec!["item-1".to_string()]>
                     <AccordionItem value="item-1">
@@ -26,13 +25,26 @@ pub fn AccordionPage() -> impl IntoView {
                     </AccordionItem>
                 </Accordion>
             </div>
-        </div>
+        </ComponentPreview>
 
         <h2 id="installation">"Installation"</h2>
-        <CodeBlock code="cargo add rustcn-accordion".to_string() lang="bash".to_string() />
+        <CodeBlock code=INSTALL_CODE lang="bash".to_string() />
 
         <h2 id="usage">"Usage"</h2>
-        <CodeBlock code=r#"use rustcn_ui::accordion::*;
+        <CodeBlock code=USAGE_CODE />
+    }
+}
+
+const PREVIEW_CODE: &str = r#"<Accordion r#type=AccordionType::Single collapsible=true>
+    <AccordionItem value="item-1">
+        <AccordionTrigger>"Is it accessible?"</AccordionTrigger>
+        <AccordionContent>"Yes."</AccordionContent>
+    </AccordionItem>
+</Accordion>"#;
+
+const INSTALL_CODE: &str = "cargo add rustcn-accordion";
+
+const USAGE_CODE: &str = r#"use rustcn_ui::accordion::*;
 
 view! {
     <Accordion r#type=AccordionType::Single collapsible=true>
@@ -41,6 +53,4 @@ view! {
             <AccordionContent>"Yes."</AccordionContent>
         </AccordionItem>
     </Accordion>
-}"#.to_string() />
-    }
-}
+}"#;

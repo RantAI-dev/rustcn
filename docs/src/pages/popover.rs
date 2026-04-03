@@ -1,16 +1,15 @@
 use leptos::prelude::*;
 use rustcn_ui::popover::*;
 use rustcn_ui::button::Button;
-use crate::CodeBlock;
+use crate::layout::{PageHeader, ComponentPreview, CodeBlock};
 
 #[component]
 pub fn PopoverPage() -> impl IntoView {
     view! {
-        <h1>"Popover"</h1>
-        <p class="description">"Displays rich content in a portal, triggered by a button."</p>
+        <PageHeader title="Popover" description="Displays rich content in a portal, triggered by a button." />
 
         <h2 id="preview">"Preview"</h2>
-        <div class="preview-box">
+        <ComponentPreview code=PREVIEW_CODE>
             <Popover>
                 <PopoverTrigger>
                     <Button variant=rustcn_ui::button::ButtonVariant::Outline>"Open popover"</Button>
@@ -22,19 +21,28 @@ pub fn PopoverPage() -> impl IntoView {
                     </div>
                 </PopoverContent>
             </Popover>
-        </div>
+        </ComponentPreview>
 
         <h2 id="installation">"Installation"</h2>
-        <CodeBlock code="cargo add rustcn-popover".to_string() lang="bash".to_string() />
+        <CodeBlock code=INSTALL_CODE lang="bash".to_string() />
 
         <h2 id="usage">"Usage"</h2>
-        <CodeBlock code=r#"use rustcn_ui::popover::*;
+        <CodeBlock code=USAGE_CODE />
+    }
+}
+
+const PREVIEW_CODE: &str = r#"<Popover>
+    <PopoverTrigger>"Open"</PopoverTrigger>
+    <PopoverContent>"Content here"</PopoverContent>
+</Popover>"#;
+
+const INSTALL_CODE: &str = "cargo add rustcn-popover";
+
+const USAGE_CODE: &str = r#"use rustcn_ui::popover::*;
 
 view! {
     <Popover>
         <PopoverTrigger>"Open"</PopoverTrigger>
         <PopoverContent>"Content here"</PopoverContent>
     </Popover>
-}"#.to_string() />
-    }
-}
+}"#;

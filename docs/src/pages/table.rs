@@ -1,15 +1,14 @@
 use leptos::prelude::*;
 use rustcn_ui::table::*;
-use crate::CodeBlock;
+use crate::layout::{PageHeader, ComponentPreview, CodeBlock};
 
 #[component]
 pub fn TablePage() -> impl IntoView {
     view! {
-        <h1>"Table"</h1>
-        <p class="description">"A responsive table component."</p>
+        <PageHeader title="Table" description="A responsive table component." />
 
         <h2 id="preview">"Preview"</h2>
-        <div class="preview-box" style="align-items:stretch">
+        <ComponentPreview code=PREVIEW_CODE>
             <Table>
                 <TableHeader>
                     <TableRow>
@@ -40,13 +39,28 @@ pub fn TablePage() -> impl IntoView {
                     </TableRow>
                 </TableBody>
             </Table>
-        </div>
+        </ComponentPreview>
 
         <h2 id="installation">"Installation"</h2>
-        <CodeBlock code="cargo add rustcn-table".to_string() lang="bash".to_string() />
+        <CodeBlock code=INSTALL_CODE lang="bash".to_string() />
 
         <h2 id="usage">"Usage"</h2>
-        <CodeBlock code=r#"use rustcn_ui::table::*;
+        <CodeBlock code=USAGE_CODE />
+    }
+}
+
+const PREVIEW_CODE: &str = r#"<Table>
+    <TableHeader>
+        <TableRow><TableHead>"Name"</TableHead></TableRow>
+    </TableHeader>
+    <TableBody>
+        <TableRow><TableCell>"Alice"</TableCell></TableRow>
+    </TableBody>
+</Table>"#;
+
+const INSTALL_CODE: &str = "cargo add rustcn-table";
+
+const USAGE_CODE: &str = r#"use rustcn_ui::table::*;
 
 view! {
     <Table>
@@ -57,6 +71,4 @@ view! {
             <TableRow><TableCell>"Alice"</TableCell></TableRow>
         </TableBody>
     </Table>
-}"#.to_string() />
-    }
-}
+}"#;

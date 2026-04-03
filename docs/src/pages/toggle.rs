@@ -1,24 +1,29 @@
 use leptos::prelude::*;
 use rustcn_ui::toggle::Toggle;
-use crate::CodeBlock;
+use crate::layout::{PageHeader, ComponentPreview, CodeBlock};
 
 #[component]
 pub fn TogglePage() -> impl IntoView {
     view! {
-        <h1>"Toggle"</h1>
-        <p class="description">"A two-state button that can be either on or off."</p>
+        <PageHeader title="Toggle" description="A two-state button that can be either on or off." />
 
         <h2 id="preview">"Preview"</h2>
-        <div class="preview-box">
+        <ComponentPreview code=PREVIEW_CODE>
             <Toggle>"Bold"</Toggle>
-        </div>
+        </ComponentPreview>
 
         <h2 id="installation">"Installation"</h2>
-        <CodeBlock code="cargo add rustcn-toggle".to_string() lang="bash".to_string() />
+        <CodeBlock code=INSTALL_CODE lang="bash".to_string() />
 
         <h2 id="usage">"Usage"</h2>
-        <CodeBlock code=r#"use rustcn_ui::toggle::Toggle;
-
-view! { <Toggle>"Bold"</Toggle> }"#.to_string() />
+        <CodeBlock code=USAGE_CODE />
     }
 }
+
+const PREVIEW_CODE: &str = r#"<Toggle>"Bold"</Toggle>"#;
+
+const INSTALL_CODE: &str = "cargo add rustcn-toggle";
+
+const USAGE_CODE: &str = r#"use rustcn_ui::toggle::Toggle;
+
+view! { <Toggle>"Bold"</Toggle> }"#;

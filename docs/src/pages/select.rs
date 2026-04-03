@@ -1,22 +1,27 @@
 use leptos::prelude::*;
-use crate::CodeBlock;
+use crate::layout::{PageHeader, ComponentPreview, CodeBlock};
 
 #[component]
 pub fn SelectPage() -> impl IntoView {
     view! {
-        <h1>"Select"</h1>
-        <p class="description">"Displays a list of options for the user to pick from — triggered by a button."</p>
+        <PageHeader title="Select" description="Displays a list of options for the user to pick from — triggered by a button." />
 
         <h2 id="preview">"Preview"</h2>
-        <div class="preview-box">
+        <ComponentPreview>
             <p style="font-size:0.875rem;color:hsl(var(--muted-foreground))">"Interactive preview coming soon."</p>
-        </div>
+        </ComponentPreview>
 
         <h2 id="installation">"Installation"</h2>
-        <CodeBlock code="cargo add rustcn-select".to_string() lang="bash".to_string() />
+        <CodeBlock code=INSTALL_CODE lang="bash".to_string() />
 
         <h2 id="usage">"Usage"</h2>
-        <CodeBlock code=r#"use rustcn_ui::select::*;
+        <CodeBlock code=USAGE_CODE />
+    }
+}
+
+const INSTALL_CODE: &str = "cargo add rustcn-select";
+
+const USAGE_CODE: &str = r#"use rustcn_ui::select::*;
 
 view! {
     <Select>
@@ -29,6 +34,4 @@ view! {
             <SelectItem value="cherry">"Cherry"</SelectItem>
         </SelectContent>
     </Select>
-}"#.to_string() />
-    }
-}
+}"#;

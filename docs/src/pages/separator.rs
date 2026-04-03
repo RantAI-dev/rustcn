@@ -1,15 +1,14 @@
 use leptos::prelude::*;
 use rustcn_ui::separator::Separator;
-use crate::CodeBlock;
+use crate::layout::{PageHeader, ComponentPreview, CodeBlock};
 
 #[component]
 pub fn SeparatorPage() -> impl IntoView {
     view! {
-        <h1>"Separator"</h1>
-        <p class="description">"Visually or semantically separates content."</p>
+        <PageHeader title="Separator" description="Visually or semantically separates content." />
 
         <h2 id="preview">"Preview"</h2>
-        <div class="preview-box">
+        <ComponentPreview code=PREVIEW_CODE>
             <div style="width:100%;max-width:24rem">
                 <div>
                     <h4 style="font-size:0.875rem;font-weight:500;margin:0">"RustCN"</h4>
@@ -24,14 +23,21 @@ pub fn SeparatorPage() -> impl IntoView {
                     <span>"Blog"</span>
                 </div>
             </div>
-        </div>
+        </ComponentPreview>
 
         <h2 id="installation">"Installation"</h2>
-        <CodeBlock code="cargo add rustcn-separator".to_string() lang="bash".to_string() />
+        <CodeBlock code=INSTALL_CODE lang="bash".to_string() />
 
         <h2 id="usage">"Usage"</h2>
-        <CodeBlock code=r#"use rustcn_ui::separator::Separator;
-
-view! { <Separator /> }"#.to_string() />
+        <CodeBlock code=USAGE_CODE />
     }
 }
+
+const PREVIEW_CODE: &str = r#"<Separator />
+<Separator orientation=Orientation::Vertical />"#;
+
+const INSTALL_CODE: &str = "cargo add rustcn-separator";
+
+const USAGE_CODE: &str = r#"use rustcn_ui::separator::Separator;
+
+view! { <Separator /> }"#;

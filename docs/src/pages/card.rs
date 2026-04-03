@@ -1,15 +1,14 @@
 use leptos::prelude::*;
 use rustcn_ui::card::*;
-use crate::CodeBlock;
+use crate::layout::{PageHeader, ComponentPreview, CodeBlock};
 
 #[component]
 pub fn CardPage() -> impl IntoView {
     view! {
-        <h1>"Card"</h1>
-        <p class="description">"Displays a card with header, content, and footer."</p>
+        <PageHeader title="Card" description="Displays a card with header, content, and footer." />
 
         <h2 id="preview">"Preview"</h2>
-        <div class="preview-box">
+        <ComponentPreview code=PREVIEW_CODE>
             <Card>
                 <CardHeader>
                     <CardTitle>"Card Title"</CardTitle>
@@ -22,13 +21,28 @@ pub fn CardPage() -> impl IntoView {
                     <p style="margin:0;font-size:0.875rem;color:hsl(var(--muted-foreground))">"Card footer"</p>
                 </CardFooter>
             </Card>
-        </div>
+        </ComponentPreview>
 
         <h2 id="installation">"Installation"</h2>
-        <CodeBlock code="cargo add rustcn-card".to_string() lang="bash".to_string() />
+        <CodeBlock code=INSTALL_CODE lang="bash".to_string() />
 
         <h2 id="usage">"Usage"</h2>
-        <CodeBlock code=r#"use rustcn_ui::card::*;
+        <CodeBlock code=USAGE_CODE />
+    }
+}
+
+const PREVIEW_CODE: &str = r#"<Card>
+    <CardHeader>
+        <CardTitle>"Card Title"</CardTitle>
+        <CardDescription>"Card description goes here."</CardDescription>
+    </CardHeader>
+    <CardContent>"Content"</CardContent>
+    <CardFooter>"Footer"</CardFooter>
+</Card>"#;
+
+const INSTALL_CODE: &str = "cargo add rustcn-card";
+
+const USAGE_CODE: &str = r#"use rustcn_ui::card::*;
 
 view! {
     <Card>
@@ -39,6 +53,4 @@ view! {
         <CardContent>"Content"</CardContent>
         <CardFooter>"Footer"</CardFooter>
     </Card>
-}"#.to_string() />
-    }
-}
+}"#;
