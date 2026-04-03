@@ -69,9 +69,9 @@
     --input: 240 5.9% 90%;
     --ring: 240 5.9% 10%;
     --radius: 0.5rem;
-    --sidebar-width: 280px;
-    --header-height: 56px;
-    --toc-width: 200px;
+    --sidebar-width: calc(var(--spacing, 0.25rem) * 56);
+    --header-height: 3.5rem;
+    --top-spacing: 0;
   }
 
   .dark {
@@ -106,77 +106,57 @@
   }
 }
 
+@media (min-width: 1024px) {
+  :root { --top-spacing: calc(var(--spacing, 0.25rem) * 4); }
+}
+
+/* ===== Container ===== */
+.container-wrapper {
+  @apply mx-auto w-full max-w-screen-2xl;
+}
+
 /* ===== Header ===== */
 .site-header {
-  @apply sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur-sm;
+  @apply sticky top-0 z-50 w-full bg-background;
   height: var(--header-height);
 }
 
-.site-header-inner {
-  @apply flex h-full items-center gap-4 px-4 md:px-6;
-}
-
-.site-header-logo {
-  @apply flex items-center gap-2 font-semibold text-foreground no-underline text-sm;
-}
-
-.site-header-logo svg {
-  @apply size-5;
-}
-
-.site-header-nav {
-  @apply hidden md:flex items-center gap-1 text-sm;
-}
-
-.site-header-nav a {
-  @apply px-3 py-1.5 rounded-md text-muted-foreground hover:text-foreground transition-colors no-underline;
-}
-
-.site-header-nav a.active {
-  @apply text-foreground;
-}
-
-.site-header-right {
-  @apply ml-auto flex items-center gap-2;
-}
-
-.theme-toggle {
-  @apply inline-flex items-center justify-center rounded-md size-8 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors cursor-pointer border-0 bg-transparent;
-}
-
-.github-link {
-  @apply inline-flex items-center justify-center rounded-md size-8 text-muted-foreground hover:text-foreground transition-colors no-underline;
-}
-
 /* ===== Layout ===== */
-.docs-layout {
-  @apply flex min-h-[calc(100vh-var(--header-height))];
+.docs-grid {
+  @apply min-h-min flex-1 items-start px-0;
+}
+@media (min-width: 1024px) {
+  .docs-grid {
+    display: grid;
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  }
 }
 
 /* ===== Sidebar ===== */
 .docs-sidebar {
-  @apply fixed top-[var(--header-height)] bottom-0 z-30 hidden md:block overflow-y-auto border-r bg-background;
-  width: var(--sidebar-width);
+  @apply sticky z-30 hidden overscroll-none bg-transparent;
+  top: calc(var(--header-height) + 0.6rem);
+  height: calc(100svh - 10rem);
+  flex-direction: column;
+}
+@media (min-width: 1024px) {
+  .docs-sidebar { display: flex; }
+}
+.docs-sidebar.open {
+  @apply flex fixed inset-0 z-[45] bg-background;
+  top: var(--header-height);
+  width: 100%;
+  height: calc(100svh - var(--header-height));
 }
 
-.docs-sidebar-inner {
-  @apply py-4 px-3;
+.sidebar-group { @apply py-2; }
+.sidebar-group-label { @apply px-3 py-1.5 text-xs font-medium text-muted-foreground; }
+.sidebar-menu { @apply flex flex-col gap-0.5; }
+.sidebar-menu-button {
+  @apply relative flex h-[30px] w-fit items-center overflow-visible rounded-md border border-transparent px-2 text-[0.8rem] font-medium text-muted-foreground no-underline transition-colors hover:text-foreground;
 }
-
-.sidebar-section-title {
-  @apply px-3 py-1.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider;
-}
-
-.sidebar-link {
-  @apply flex items-center justify-between rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-foreground hover:bg-accent transition-colors no-underline;
-}
-
-.sidebar-link.active {
-  @apply bg-accent text-foreground font-medium;
-}
-
-.sidebar-link .badge {
-  @apply inline-flex items-center rounded-md bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium text-primary;
+.sidebar-menu-button.active {
+  @apply border-accent bg-accent text-foreground;
 }
 
 .sidebar-search {
@@ -196,35 +176,31 @@
   @apply block md:hidden;
 }
 
-.docs-sidebar.open {
-  @apply block;
-  z-index: 45;
+/* ===== Docs Page Layout ===== */
+.docs-page-layout {
+  @apply flex scroll-mt-24 items-stretch pb-8 text-[15px];
+}
+@media (min-width: 1280px) {
+  .docs-page-layout { width: 100%; }
 }
 
-.mobile-menu-btn {
-  @apply inline-flex md:hidden items-center justify-center size-8 rounded-md text-foreground hover:bg-accent transition-colors cursor-pointer border-0 bg-transparent;
-}
-
-/* ===== Main Content ===== */
-.docs-main {
-  @apply flex-1 min-w-0;
-  margin-left: var(--sidebar-width);
-}
-
-@media (max-width: 767px) {
-  .docs-main {
-    margin-left: 0;
-  }
+.docs-content-wrapper {
+  @apply flex min-w-0 flex-1 flex-col;
 }
 
 .docs-content {
-  @apply max-w-3xl mx-auto px-6 py-8 md:px-8;
+  @apply mx-auto flex w-full max-w-[40rem] min-w-0 flex-1 flex-col gap-6 px-4 py-6 md:px-0 lg:py-8;
 }
 
 /* ===== TOC (Right Sidebar) ===== */
 .docs-toc {
-  @apply hidden xl:block fixed top-[var(--header-height)] right-0 bottom-0 overflow-y-auto py-8 px-4;
-  width: var(--toc-width);
+  @apply sticky z-30 ml-auto hidden flex-col gap-4 overflow-hidden overscroll-none pb-8;
+  top: calc(var(--header-height) + 1px);
+  height: 90svh;
+  width: 14rem;
+}
+@media (min-width: 1280px) {
+  .docs-toc { display: flex; }
 }
 
 .docs-toc-title {
@@ -258,40 +234,18 @@
 
 /* ===== Footer ===== */
 .site-footer {
-  @apply border-t py-6 px-6;
-  margin-left: var(--sidebar-width);
+  @apply border-t;
 }
 
-@media (max-width: 767px) {
-  .site-footer {
-    margin-left: 0;
-  }
-}
-
-.site-footer-inner {
-  @apply max-w-3xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-muted-foreground;
-}
-
-.site-footer a {
-  @apply text-muted-foreground hover:text-foreground transition-colors no-underline;
-}
+/* ===== No Scrollbar Utility ===== */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
 
 /* ===== Component Page ===== */
-.component-page h1 {
-  @apply text-3xl font-bold tracking-tight text-foreground mb-2;
-}
-
-.component-page .description {
-  @apply text-base text-muted-foreground mb-8;
-}
-
-.component-page h2 {
-  @apply text-xl font-semibold tracking-tight text-foreground mt-10 mb-4 scroll-mt-20;
-}
-
-.component-page h3 {
-  @apply text-base font-semibold text-foreground mt-6 mb-3 scroll-mt-20;
-}
+.component-page h1 { @apply scroll-m-24 text-3xl font-semibold tracking-tight; }
+.component-page .description { @apply text-base text-muted-foreground sm:text-balance mb-6; }
+.component-page h2 { @apply text-xl font-semibold tracking-tight mt-10 mb-4 scroll-mt-24; }
+.component-page h3 { @apply text-base font-semibold mt-6 mb-3 scroll-mt-24; }
 
 .component-page p {
   @apply text-sm text-muted-foreground leading-relaxed mb-4;
