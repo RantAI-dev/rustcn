@@ -61,9 +61,9 @@ fn AppInner() -> impl IntoView {
                         // Home
                         <Route path=path!("/") view=pages::home::HomePage />
 
-                        // Getting Started (placeholder)
-                        <Route path=path!("/docs/installation") view=ComingSoon />
-                        <Route path=path!("/docs/theming") view=ComingSoon />
+                        // Getting Started
+                        <Route path=path!("/docs/installation") view=pages::installation::InstallationPage />
+                        <Route path=path!("/docs/theming") view=pages::theming::ThemingPage />
 
                         // Components with pages
                         <Route path=path!("/docs/components/accordion") view=pages::accordion::AccordionPage />
@@ -90,28 +90,28 @@ fn AppInner() -> impl IntoView {
                         <Route path=path!("/docs/components/tooltip") view=pages::tooltip::TooltipPage />
 
                         // Components with placeholder pages
-                        <Route path=path!("/docs/components/alert-dialog") view=ComingSoon />
+                        <Route path=path!("/docs/components/alert-dialog") view=pages::alert_dialog::AlertDialogPage />
                         <Route path=path!("/docs/components/aspect-ratio") view=ComingSoon />
                         <Route path=path!("/docs/components/breadcrumb") view=ComingSoon />
                         <Route path=path!("/docs/components/collapsible") view=ComingSoon />
-                        <Route path=path!("/docs/components/context-menu") view=ComingSoon />
-                        <Route path=path!("/docs/components/drawer") view=ComingSoon />
-                        <Route path=path!("/docs/components/dropdown-menu") view=ComingSoon />
+                        <Route path=path!("/docs/components/context-menu") view=pages::context_menu::ContextMenuPage />
+                        <Route path=path!("/docs/components/drawer") view=pages::drawer::DrawerPage />
+                        <Route path=path!("/docs/components/dropdown-menu") view=pages::dropdown_menu::DropdownMenuPage />
                         <Route path=path!("/docs/components/form") view=ComingSoon />
-                        <Route path=path!("/docs/components/hover-card") view=ComingSoon />
+                        <Route path=path!("/docs/components/hover-card") view=pages::hover_card::HoverCardPage />
                         <Route path=path!("/docs/components/input-group") view=ComingSoon />
                         <Route path=path!("/docs/components/kbd") view=ComingSoon />
-                        <Route path=path!("/docs/components/menubar") view=ComingSoon />
-                        <Route path=path!("/docs/components/navigation-menu") view=ComingSoon />
-                        <Route path=path!("/docs/components/otp-field") view=ComingSoon />
-                        <Route path=path!("/docs/components/pagination") view=ComingSoon />
+                        <Route path=path!("/docs/components/menubar") view=pages::menubar::MenubarPage />
+                        <Route path=path!("/docs/components/navigation-menu") view=pages::navigation_menu::NavigationMenuPage />
+                        <Route path=path!("/docs/components/otp-field") view=pages::otp_field::OtpFieldPage />
+                        <Route path=path!("/docs/components/pagination") view=pages::pagination_page::PaginationPageView />
                         <Route path=path!("/docs/components/password-toggle") view=ComingSoon />
-                        <Route path=path!("/docs/components/radio-group") view=ComingSoon />
-                        <Route path=path!("/docs/components/scroll-area") view=ComingSoon />
-                        <Route path=path!("/docs/components/sheet") view=ComingSoon />
+                        <Route path=path!("/docs/components/radio-group") view=pages::radio_group::RadioGroupPage />
+                        <Route path=path!("/docs/components/scroll-area") view=pages::scroll_area::ScrollAreaPage />
+                        <Route path=path!("/docs/components/sheet") view=pages::sheet::SheetPage />
                         <Route path=path!("/docs/components/spinner") view=ComingSoon />
-                        <Route path=path!("/docs/components/toast") view=ComingSoon />
-                        <Route path=path!("/docs/components/toggle-group") view=ComingSoon />
+                        <Route path=path!("/docs/components/toast") view=pages::toast::ToastPage />
+                        <Route path=path!("/docs/components/toggle-group") view=pages::toggle_group::ToggleGroupPage />
                         <Route path=path!("/docs/components/visually-hidden") view=ComingSoon />
                     </Routes>
                     <DocsPagination />
